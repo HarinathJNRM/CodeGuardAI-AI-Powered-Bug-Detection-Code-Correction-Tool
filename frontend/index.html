@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Bug Detector</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="bg-grid"></div>
+<div class="glow-orb glow-1"></div>
+<div class="glow-orb glow-2"></div>
+
+<div class="container">
+    <header class="header">
+        <div class="header-badge">
+            <span class="badge-dot"></span>
+            <span>AI-Powered</span>
+        </div>
+        <h1>Bug <span class="accent">Detector</span></h1>
+        <p class="subtitle">Paste your Java code and let AI find what's broken</p>
+    </header>
+
+    <div class="editor-panel">
+        <div class="editor-topbar">
+            <div class="editor-dots">
+                <span class="dot dot-red"></span>
+                <span class="dot dot-yellow"></span>
+                <span class="dot dot-green"></span>
+            </div>
+            <span class="editor-label">Main.java</span>
+            <div class="editor-lang">JAVA</div>
+        </div>
+        <textarea
+                id="codeInput"
+                placeholder="// Paste your Java code here&#10;// e.g. public class Main { ... }">
+            </textarea>
+    </div>
+
+    <button onclick="analyzeCode()" id="analyzeBtn">
+            <span class="btn-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+                    <path d="M11 8v6M8 11h6"/>
+                </svg>
+            </span>
+        <span class="btn-text">Analyze Code</span>
+        <span class="btn-shimmer"></span>
+    </button>
+
+    <div class="result-container hidden" id="result">
+
+        <div class="box box-error">
+            <div class="box-header">
+                    <span class="box-icon">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+                        </svg>
+                    </span>
+                <h2>Error Details</h2>
+            </div>
+            <div id="errorBox"></div>
+        </div>
+
+        <div class="box box-reason">
+            <div class="box-header">
+                    <span class="box-icon">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+                        </svg>
+                    </span>
+                <h2>Why Error Occurred</h2>
+            </div>
+            <div id="reasonBox"></div>
+        </div>
+
+        <div class="box box-code">
+            <div class="box-header">
+                    <span class="box-icon">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>
+                        </svg>
+                    </span>
+                <h2>Corrected Code</h2>
+                <button id="copyBtn" onclick="copyCode()">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                    </svg>
+                    <span id="copyBtnText">Copy Code</span>
+                </button>
+            </div>
+            <pre id="codeBox"></pre>
+        </div>
+
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
